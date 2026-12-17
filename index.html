@@ -1,54 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>ZJIL Routes and Schedules</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZJIL Routes and Schedules</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 35px;
+    border-bottom: 2px solid #7ea3cc;
+    padding-bottom: 6px;
+}
+
+/* ROUTE TABLE */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #7ea3cc;
+}
+
+/* CENTRAL TIME CLOCK */
+
+#ct-clock {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    background: #e6f2ff;
+    border: 2px solid #7ea3cc;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* IMPORTANT SHIPPING NOTICE */
+
+.shipping-notice {
+    text-align: center;
+    background: #fff4df;
+    border: 2px solid #e5a33d;
+    border-top: none;
+    padding: 12px;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.shipping-notice strong {
+    color: #9a5600;
+}
+
+.shipping-notice a {
+    color: #005ea8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.shipping-notice a:hover {
+    text-decoration: underline;
+}
+
+/* SHIPPING EXCEPTIONS */
+
+.shipping-exceptions {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.shipping-exceptions-intro {
+    background: #e6f2ff;
+    border-left: 5px solid #7ea3cc;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* EXPANDABLE QUESTIONS */
+
+details {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: bold;
+    background: #f2f5f8;
+    border-radius: 6px;
+}
+
+/* QUESTIONS WITH REPORTED EXCEPTIONS */
+
+details.has-exception {
+    border: 2px solid #e5a33d;
+}
+
+details.has-exception summary {
+    background: #fff0d6;
+    color: #7a4400;
+}
+
+/* EXCEPTION LABEL */
+
+.exception-label {
+    display: inline-block;
+    background: #e5a33d;
+    color: #222;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+/* EXPANDED QUESTIONS */
+
+details[open] summary {
+    border-bottom: 1px solid #ccc;
+    border-radius: 6px 6px 0 0;
+}
+
+.exception-answer {
+    padding: 14px 18px;
+    line-height: 1.5;
+}
+
+/* SPECIAL SHIPPING WARNING */
+
+.restriction-box {
+    background: #fff4df;
+    border-left: 5px solid #e5a33d;
+    padding: 12px 15px;
+    border-radius: 4px;
+}
+
+/* WIRE CUTTING */
+
+.wire-cutting {
+    margin-top: 35px;
+}
+
+.wire-cutting p {
+    line-height: 1.5;
+}
+
+/* MOBILE FORMATTING */
+
+@media (max-width: 700px) {
+
     body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
+        padding: 10px;
     }
+
     h1 {
-      text-align: center;
+        font-size: 24px;
     }
+
+    #ct-clock {
+        font-size: 19px;
+    }
+
     table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-bottom: 30px;
+        font-size: 13px;
     }
+
     th, td {
-      border: 1px solid #000;
-      padding: 8px;
-      text-align: left;
+        padding: 6px;
     }
-    th {
-      background-color: #7ea3cc;
+
+    .shipping-notice {
+        font-size: 14px;
     }
-  </style>
+
+    summary {
+        font-size: 14px;
+    }
+
+    .exception-label {
+        display: block;
+        width: fit-content;
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}
+
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+</style>
 </head>
+
 <body>
 
 <h1>ZJIL ROUTES AND SCHEDULES</h1>
 
-<div id="ct-clock" style="
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-    background:#e6f2ff;
-    border:2px solid #7ea3cc;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:20px;">
+<!-- CURRENT CENTRAL TIME -->
+
+<div id="ct-clock"></div>
+
+
+<!-- IMPORTANT SHIPPING INFORMATION NOTICE -->
+
+<div class="shipping-notice">
+
+    <strong>⚠ Important Shipping Information</strong>
+    <br>
+
+    Scroll down for
+    <a href="#shipping-exceptions">Shipping Exceptions</a>
+    and
+    <a href="#wire-cutting">Wire Cut Details</a>
+    specific to ZJIL.
+
 </div>
 
+
+<!-- ROUTES AND CUTOFF SCHEDULE -->
+
 <table>
-  <tr>
+
+<tr>
     <th>Route</th>
     <th>Description</th>
     <th>Cutoff Times</th>
-  </tr>
+</tr>
 
-  <tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>5:00 PM CT¹</td></tr>
+<tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>5:00 PM CT¹</td></tr>
 <tr><td>1F</td><td>FEDERAL EXPRESS CO</td><td>5:00 PM CT¹</td></tr>
 <tr><td>1G</td><td>GENERIC AIR</td><td>5:00 PM CT¹</td></tr>
 <tr><td>1H</td><td>EMERGENCY SHIPMENT</td><td>5:30 PM CT</td></tr>
@@ -90,22 +295,203 @@
 
 </table>
 
+
+<!-- SHIPPING EXCEPTIONS -->
+
+<section id="shipping-exceptions" class="shipping-exceptions">
+
+<h2>Shipping Exceptions &amp; Special Requirements</h2>
+
+<div class="shipping-exceptions-intro">
+
+    Select a question below to view shipping details
+    specific to ZJIL.
+
+    <p>
+    <strong>
+    Highlighted orange questions indicate reported shipping
+    exceptions or special requirements.
+    </strong>
+
+    Questions without highlighting have no additional
+    exceptions reported.
+    </p>
+
+</div>
+
+
+<!-- QUESTION 1 -->
+
+<details>
+
+    <summary>
+        Are there certain product types that cannot ship to a specific branch?
+    </summary>
+
+    <div class="exception-answer">
+        No branch-specific product restrictions have been reported.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 2 -->
+
+<details>
+
+    <summary>
+        Are there different cutoff times for certain branches?
+    </summary>
+
+    <div class="exception-answer">
+        No additional branch-specific cutoff exceptions have been reported.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 3 -->
+
+<details>
+
+    <summary>
+        Are there days or routes with special limitations?
+    </summary>
+
+    <div class="exception-answer">
+        No additional route or day-specific limitations have been reported.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 4 -->
+
+<details>
+
+    <summary>
+        Are there any delivery frequency exceptions?
+    </summary>
+
+    <div class="exception-answer">
+        No additional delivery frequency exceptions have been reported.
+    </div>
+
+</details>
+
+
+<!-- QUESTION 5: EXCEPTION REPORTED -->
+
+<details class="has-exception">
+
+    <summary>
+
+        Are there restrictions on wire, conduit, strut, pipe, or oversized material?
+
+        <span class="exception-label">
+            Exception Reported
+        </span>
+
+    </summary>
+
+    <div class="exception-answer">
+
+        <div class="restriction-box">
+
+            <strong>
+                Conduit Shipping Restrictions
+            </strong>
+
+            <p>
+                Conduit shipments are permitted with
+                <strong>prior approval</strong> and
+                <strong>sufficient truck space availability.</strong>
+            </p>
+
+            <p>
+                Both conditions must be met before conduit
+                can be shipped.
+            </p>
+
+        </div>
+
+    </div>
+
+</details>
+
+
+<!-- QUESTION 6 -->
+
+<details>
+
+    <summary>
+        Are there any other branch-specific shipping requirements
+        employees should be aware of?
+    </summary>
+
+    <div class="exception-answer">
+        No additional branch-specific shipping requirements have been reported.
+    </div>
+
+</details>
+
+</section>
+
+
+<!-- WIRE CUTTING SERVICE -->
+
+<section id="wire-cutting" class="wire-cutting">
+
 <h2>Wire Cutting Service</h2>
 
-<p>10 cuts or less received by 5:00 pm CT, Same Day Shipping (Exception to the cut-off time is for the local market service.)</p>
+<p>
+<strong>10 cuts or less received by 5:00 PM CT:</strong>
+Same Day Shipping
+(Exception to the cutoff time is for the local market service.)
+</p>
 
-<p>*11-20 cuts, please call to check availability (Exception to the cut-off time is for local market service.)</p>
+<p>
+<strong>*11-20 cuts:</strong>
+Please call to check availability
+(Exception to the cutoff time is for local market service.)
+</p>
 
-<p>**All other cuts 2 Day Shipping</p>
+<p>
+<strong>**All other cuts:</strong>
+2-Day Shipping
+</p>
 
-<p>*Same Day Shipping may be possible, please call the Zone location for orders needed next day. The Zone will make every effort to meet our customer's requirements.</p>
+<p>
+*Same Day Shipping may be possible. Please call the Zone
+location for orders needed next day. The Zone will make
+every effort to meet our customer's requirements.
+</p>
 
-<p>**Next Day Shipping may be possible for more cuts depending on overall volume of the wire cutting department. If Next Day delivery is required, please call the Zone location. Our intention is to accommodate our customer's needs whenever possible.</p>
+<p>
+**Next Day Shipping may be possible for additional cuts
+depending on the overall volume of the wire cutting department.
+If Next Day delivery is required, please call the Zone location.
+Our intention is to accommodate our customer's needs whenever possible.
+</p>
 
-<p>¹Subject to Carrier availability</p>
-<p>²2X service is available from certain National Zones for specific branches served within the local district.</p>
+<p>
+<strong>¹</strong> Subject to carrier availability.
+</p>
+
+<p>
+<strong>²</strong> 2X service is available from certain National Zones
+for specific branches served within the local district.
+</p>
+
+</section>
+
+
+<!-- CENTRAL TIME CLOCK SCRIPT -->
+
 <script>
+
 function updateCTTime() {
+
     const now = new Date();
 
     const ctTime = now.toLocaleString("en-US", {
@@ -120,12 +506,15 @@ function updateCTTime() {
         hour12: true
     });
 
-    document.getElementById("ct-clock").innerHTML =
+    document.getElementById("ct-clock").textContent =
         "Current Central Time: " + ctTime + " CT";
 }
 
 updateCTTime();
+
 setInterval(updateCTTime, 1000);
+
 </script>
+
 </body>
 </html>
